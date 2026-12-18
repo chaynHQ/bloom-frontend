@@ -22,10 +22,13 @@ import { useLibraryTranscripts } from '@/lib/hooks/useLibraryTranscripts';
 import { rememberLibraryPath } from '@/lib/hooks/useLibraryReturnHref';
 import { useUserAuthStatus } from '@/lib/hooks/useUserAuthStatus';
 import {
+  availableOptions,
+  bucketOf,
   featureItems,
   filterLibraryItems,
   FORMAT_KEYS,
   KIND_KEYS,
+  LENGTH_KEYS,
   libraryFiltersToQuery,
   parseLibraryFilters,
   PROGRESS_STATUS_BY_ITEM_PROGRESS,
@@ -388,11 +391,6 @@ export default function LibraryPage({
     writeFilters(nextFilters);
   };
 
-  const formatOptions = useMemo(
-    () => FORMAT_KEYS.filter((format) => items.some((item) => item.format === format)),
-    [items],
-  );
-
   const results = useMemo(
     () => filterLibraryItems(items, currentFilters, search),
     [items, currentFilters, search],
@@ -497,6 +495,23 @@ export default function LibraryPage({
   };
 
   const selectedThemes = THEME_KEYS.filter((theme) => themes.includes(theme));
+  const themeOptions = availableOptions(
+    THEME_KEYS,
+    libraryItems.flatMap((item) => item.themes),
+    themes,
+  );
+  const formatOptions = availableOptions(
+    FORMAT_KEYS,
+    libraryItems.map((item) => item.format),
+    formats,
+  );
+  const lengthOptions = availableOptions(
+    LENGTH_KEYS,
+    libraryItems.map((item) => (item.minutes == null ? undefined : bucketOf(item.minutes))),
+    lengths,
+  );
+  // Without courses, every option of the kind toggle shows the same results.
+  const showKindToggle = kind === 'course' || libraryItems.some((item) => item.kind === 'course');
   const filtersActive = Boolean(keyword) || formats.length > 0 || lengths.length > 0;
 
   const logFiltersCleared = () =>
@@ -529,7 +544,7 @@ export default function LibraryPage({
         cta={!isLoggedIn ? <SignUpButton source="library" /> : undefined}
       />
 
-      <ThemeCards themes={themes} setThemes={setThemes} />
+      <ThemeCards options={themeOptions} themes={themes} setThemes={setThemes} />
 
       <Container sx={browseContainerStyle}>
         <Box sx={browseRowStyle}>
@@ -583,6 +598,7 @@ export default function LibraryPage({
               <FilterGroups
                 formatOptions={formatOptions}
                 formats={formats}
+                lengthOptions={lengthOptions}
                 setFormats={setFormats}
                 lengths={lengths}
                 setLengths={setLengths}
@@ -603,24 +619,26 @@ export default function LibraryPage({
               </Typography>
             </Box>
 
-            <ToggleButtonGroup
-              exclusive
-              value={kind}
-              onChange={(_, next: KindFilter | null) => next && selectKind(next)}
-              aria-label={t('kindLabel')}
-              sx={kindToggleStyle}
-            >
-              {KIND_KEYS.map((option) => (
-                <ToggleButton
-                  key={option}
-                  value={option}
-                  qa-id={`library-kind-${option}`}
-                  disableRipple
-                >
-                  {t(`kind.${option}`)}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup>
+            {showKindToggle && (
+              <ToggleButtonGroup
+                exclusive
+                value={kind}
+                onChange={(_, next: KindFilter | null) => next && selectKind(next)}
+                aria-label={t('kindLabel')}
+                sx={kindToggleStyle}
+              >
+                {KIND_KEYS.map((option) => (
+                  <ToggleButton
+                    key={option}
+                    value={option}
+                    qa-id={`library-kind-${option}`}
+                    disableRipple
+                  >
+                    {t(`kind.${option}`)}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
+            )}
 
             {selectedThemes.map((theme) => (
               <Box key={theme} sx={themeDetailStyle}>

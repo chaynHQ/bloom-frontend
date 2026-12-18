@@ -1,5 +1,5 @@
 import { ScrollReveal } from '@/components/common/ScrollReveal';
-import { THEME_KEYS, toggle, type ThemeKey } from '@/lib/utils/libraryData';
+import { toggle, type ThemeKey } from '@/lib/utils/libraryData';
 import { interactiveCardStyle, sectionDivider } from '@/styles/common';
 import { Box, Card, CardActionArea, Container, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -49,13 +49,17 @@ const cardLabelStyle = {
 } as const;
 
 export function ThemeCards({
+  options,
   themes,
   setThemes,
 }: {
+  options: ThemeKey[];
   themes: ThemeKey[];
   setThemes: (next: ThemeKey[]) => void;
 }) {
   const t = useTranslations('Library');
+
+  if (options.length === 0) return null;
 
   return (
     <Container sx={containerStyle}>
@@ -64,7 +68,7 @@ export function ThemeCards({
         onReset={themes.length ? () => setThemes([]) : undefined}
       />
       <Box sx={gridStyle}>
-        {THEME_KEYS.map((theme, index) => {
+        {options.map((theme, index) => {
           const active = themes.includes(theme);
           return (
             <ScrollReveal fill key={theme} delay={Math.min(index, 6) * 15}>
