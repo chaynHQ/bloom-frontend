@@ -1,4 +1,4 @@
-import { LENGTH_KEYS, toggle, type Format, type LengthBucket } from '@/lib/utils/libraryData';
+import { toggle, type Format, type LengthBucket } from '@/lib/utils/libraryData';
 import { Box, Checkbox, FormControlLabel, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -72,6 +72,7 @@ export function FilterGroups({
   formatOptions,
   formats,
   setFormats,
+  lengthOptions,
   lengths,
   setLengths,
   disabled,
@@ -79,6 +80,7 @@ export function FilterGroups({
   formatOptions: Format[];
   formats: Format[];
   setFormats: (next: Format[]) => void;
+  lengthOptions: LengthBucket[];
   lengths: LengthBucket[];
   setLengths: (next: LengthBucket[]) => void;
   disabled: boolean;
@@ -100,17 +102,19 @@ export function FilterGroups({
         </FilterGroup>
       )}
 
-      <FilterGroup title={t('lengthHeading')} disabled={disabled}>
-        {LENGTH_KEYS.map((length) => (
-          <CheckRow
-            key={length}
-            label={t(`lengths.${length}`)}
-            checked={lengths.includes(length)}
-            onChange={() => setLengths(toggle(lengths, length))}
-            disabled={disabled}
-          />
-        ))}
-      </FilterGroup>
+      {lengthOptions.length > 0 && (
+        <FilterGroup title={t('lengthHeading')} disabled={disabled}>
+          {lengthOptions.map((length) => (
+            <CheckRow
+              key={length}
+              label={t(`lengths.${length}`)}
+              checked={lengths.includes(length)}
+              onChange={() => setLengths(toggle(lengths, length))}
+              disabled={disabled}
+            />
+          ))}
+        </FilterGroup>
+      )}
     </Box>
   );
 }

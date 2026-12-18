@@ -84,6 +84,8 @@ export default function WelcomePage({
   const registerPath = `/auth/register?partner=${partnerSlug}${code ? `&code=${code}` : ''}`;
 
   const { courses, sessions } = useFeaturedLibraryItems(libraryStories, content);
+  // Unlike the home page, courses are opt-in here: with none picked in Storyblok, the section is hidden.
+  const showCourses = Boolean(content.featured_courses?.length);
   const { logCardClick, logBrowseAll } = useLibrarySectionEvents('welcome', eventData);
 
   // Wait for getUser before logging, so a signed-in visitor isn't reported as anonymous.
@@ -166,19 +168,21 @@ export default function WelcomePage({
         onBrowseAll={logBrowseAll(WELCOME_BROWSE_ALL_CLICKED, 'sessions')}
       />
 
-      <LibraryCardsSection
-        qaId="welcome-courses"
-        heading={t('courses.heading')}
-        introduction={t('courses.introduction')}
-        illustrationSrc={illustrationSignpost}
-        items={courses}
-        carouselEventName={WELCOME_CAROUSEL_PAGED}
-        browseLabel={t('courses.browseAll')}
-        browseHref="/library?type=course"
-        divided={sessions.length > 0}
-        onCardSelect={logCardClick('courses')}
-        onBrowseAll={logBrowseAll(WELCOME_BROWSE_ALL_CLICKED, 'courses')}
-      />
+      {showCourses && (
+        <LibraryCardsSection
+          qaId="welcome-courses"
+          heading={t('courses.heading')}
+          introduction={t('courses.introduction')}
+          illustrationSrc={illustrationSignpost}
+          items={courses}
+          carouselEventName={WELCOME_CAROUSEL_PAGED}
+          browseLabel={t('courses.browseAll')}
+          browseHref="/library?type=course"
+          divided={sessions.length > 0}
+          onCardSelect={logCardClick('courses')}
+          onBrowseAll={logBrowseAll(WELCOME_BROWSE_ALL_CLICKED, 'courses')}
+        />
+      )}
 
       <SupportSection eventUserData={eventData} eventName={WELCOME_SUPPORT_CARD_CLICKED} />
 
