@@ -303,6 +303,17 @@ export function filterLibraryItems(
   return matches.sort((a, b) => (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0));
 }
 
+// The filter options to offer: those used by any item the viewer can access, worked out before
+// filtering so other filters don't change them. A selected option stays so it can be turned off.
+export function availableOptions<T extends string>(
+  keys: readonly T[],
+  used: (T | undefined)[],
+  selected: readonly T[],
+): T[] {
+  const offered = new Set<T | undefined>([...used, ...selected]);
+  return keys.filter((key) => offered.has(key));
+}
+
 const MAX_FEATURED_ITEMS = 5;
 
 // Picks this viewer can't see are skipped; the cap holds even if Storyblok allows more.

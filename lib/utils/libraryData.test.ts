@@ -1,7 +1,10 @@
 import {
+  availableOptions,
   bucketOf,
   featureItems,
   filterLibraryItems,
+  FORMAT_KEYS,
+  LENGTH_KEYS,
   libraryFiltersToQuery,
   normaliseSlug,
   parentCourseSlug,
@@ -9,6 +12,7 @@ import {
   pathRequiresAccount,
   sortByFolderPosition,
   storyToLibraryItem,
+  THEME_KEYS,
   toggle,
   toLibraryStory,
   type LibraryFilters,
@@ -356,6 +360,26 @@ describe('bucketOf', () => {
     [21, 'over20'],
   ])('puts %i minutes in the %s bucket', (minutes, bucket) => {
     expect(bucketOf(minutes)).toBe(bucket);
+  });
+});
+
+describe('availableOptions', () => {
+  it('offers only the options in use, in the standard order', () => {
+    expect(
+      availableOptions(THEME_KEYS, ['staying-safe', 'recognising-abuse', 'staying-safe'], []),
+    ).toEqual(['recognising-abuse', 'staying-safe']);
+  });
+
+  it('ignores items without a value', () => {
+    expect(availableOptions(LENGTH_KEYS, [undefined, 'over20'], [])).toEqual(['over20']);
+  });
+
+  it('keeps a selected option with no items so it can be turned off', () => {
+    expect(availableOptions(FORMAT_KEYS, ['video'], ['written'])).toEqual(['written', 'video']);
+  });
+
+  it('offers nothing when no item uses any option', () => {
+    expect(availableOptions(FORMAT_KEYS, [undefined], [])).toEqual([]);
   });
 });
 
