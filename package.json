@@ -67,7 +67,7 @@
     "@next/third-parties": "16.4.6",
     "@reduxjs/toolkit": "^2.14.0",
     "@rollbar/react": "^1.2.1",
-    "@storyblok/react": "^7.5.1",
+    "@storyblok/react": "^8.1.1",
     "@vercel/analytics": "^2.0.1",
     "culori": "^4.0.2",
     "axios": "^1.22.0",
