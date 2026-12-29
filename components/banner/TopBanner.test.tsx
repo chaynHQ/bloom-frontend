@@ -76,6 +76,7 @@ describe('TopBanner', () => {
     expect(surveyLink()?.getAttribute('href')).toBe('https://form.typeform.com/to/o38bzFOL');
     expect(surveyLink()?.getAttribute('target')).toBe('_blank');
     expect(redesignLink()).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
   });
 
   it('shows Badoo members the Badoo survey', () => {

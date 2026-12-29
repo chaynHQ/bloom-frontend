@@ -2,7 +2,6 @@
 
 import {
   PARTNER_SURVEY_BANNER_CLICKED,
-  PARTNER_SURVEY_BANNER_DISMISSED,
   PARTNER_SURVEY_BANNER_VIEWED,
 } from '@/lib/constants/events';
 import { PartnerAccesses } from '@/lib/store/partnerAccessSlice';
@@ -23,10 +22,10 @@ const PARTNER_SURVEYS: Record<string, PartnerSurvey> = {
 
 const PARTNER_SURVEY_BANNER_INTERACTED = 'partner_survey_2026_banner_interacted';
 
+// Not dismissible, so the survey stays in front of partner users until they take it.
 const EVENTS = {
   viewed: PARTNER_SURVEY_BANNER_VIEWED,
   actionClicked: PARTNER_SURVEY_BANNER_CLICKED,
-  dismissed: PARTNER_SURVEY_BANNER_DISMISSED,
 } as const;
 
 export function getPartnerSurveyByName(name?: string | null): PartnerSurvey | undefined {
@@ -56,7 +55,6 @@ export default function PartnerSurveyBanner({ survey }: { survey: PartnerSurvey 
       })}
       actionLabel={t('takeSurvey')}
       actionHref={survey.href}
-      dismissLabel={t('dismiss')}
       events={EVENTS}
       eventParams={eventParams}
     />
