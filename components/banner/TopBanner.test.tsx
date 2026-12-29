@@ -41,6 +41,10 @@ jest.mock('@/lib/hooks/store', () => ({
 }));
 jest.mock('@/lib/hooks/useTopBannerHeight', () => ({ useTopBannerHeight: jest.fn() }));
 jest.mock('@/lib/utils/logEvent', () => jest.fn());
+let mockReferralPartner: { name: string } | undefined;
+jest.mock('@/lib/hooks/useLaunchedReferralPartner', () => ({
+  useLaunchedReferralPartner: () => mockReferralPartner,
+}));
 
 const loadedUser = { authStateLoading: false, loading: false, token: 'token', id: 'user-id' };
 const memberOf = (...names: string[]) =>
@@ -58,6 +62,7 @@ describe('TopBanner', () => {
     process.env.NEXT_PUBLIC_FF_PARTNER_SURVEY_BANNER = 'true';
     process.env.NEXT_PUBLIC_FF_REDESIGN_NEWS_BANNER = 'true';
     mockLocale = 'en';
+    mockReferralPartner = undefined;
     Object.keys(Cookies.get()).forEach((name) => Cookies.remove(name));
     jest.mocked(logEvent).mockClear();
   });
@@ -91,6 +96,46 @@ describe('TopBanner', () => {
     setState([], { authStateLoading: false, loading: false, token: null, id: null } as never);
     render(<TopBanner />);
     expect(redesignLink()).toBeTruthy();
+  });
+
+  it('shows signed-out visitors referred by Bumble or Badoo their partner survey', () => {
+    const signedOut = { authStateLoading: false, loading: false, token: null, id: null } as never;
+    setState([], signedOut);
+    mockReferralPartner = { name: 'Bumble' };
+    const { unmount } = render(<TopBanner />);
+    expect(surveyLink()?.getAttribute('href')).toBe('https://form.typeform.com/to/o38bzFOL');
+    expect(redesignLink()).toBeNull();
+    unmount();
+
+    mockReferralPartner = { name: 'Badoo' };
+    render(<TopBanner />);
+    expect(surveyLink()?.getAttribute('href')).toBe('https://form.typeform.com/to/cjtDVKyF');
+  });
+
+  it('shows the redesign news to visitors referred by other partners', () => {
+    setState([], { authStateLoading: false, loading: false, token: null, id: null } as never);
+    mockReferralPartner = { name: 'Bumble For Friends' };
+    render(<TopBanner />);
+
+    expect(surveyLink()).toBeNull();
+    expect(redesignLink()).toBeTruthy();
+  });
+
+  it("prefers a member's own partner survey over a referral", () => {
+    setState(memberOf('Badoo'));
+    mockReferralPartner = { name: 'Bumble' };
+    render(<TopBanner />);
+
+    expect(surveyLink()?.getAttribute('href')).toBe('https://form.typeform.com/to/cjtDVKyF');
+  });
+
+  it('does not show referred visitors the survey outside English', () => {
+    mockLocale = 'fr';
+    setState([], { authStateLoading: false, loading: false, token: null, id: null } as never);
+    mockReferralPartner = { name: 'Bumble' };
+    render(<TopBanner />);
+
+    expect(surveyLink()).toBeNull();
   });
 
   it('keeps the redesign news outside English, as the surveys are in English only', () => {

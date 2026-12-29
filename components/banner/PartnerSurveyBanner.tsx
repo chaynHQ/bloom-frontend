@@ -29,10 +29,14 @@ const EVENTS = {
   dismissed: PARTNER_SURVEY_BANNER_DISMISSED,
 } as const;
 
+export function getPartnerSurveyByName(name?: string | null): PartnerSurvey | undefined {
+  return name ? PARTNER_SURVEYS[name.toLowerCase()] : undefined;
+}
+
 // A member of both partners gets the survey of whichever access comes first.
 export function getPartnerSurvey(partnerAccesses: PartnerAccesses): PartnerSurvey | undefined {
   for (const partnerAccess of partnerAccesses) {
-    const survey = PARTNER_SURVEYS[partnerAccess.partner.name.toLowerCase()];
+    const survey = getPartnerSurveyByName(partnerAccess.partner.name);
     if (survey) return survey;
   }
   return undefined;
