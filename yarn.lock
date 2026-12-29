@@ -2611,31 +2611,30 @@
   resolved "https://registry.yarnpkg.com/@standard-schema/utils/-/utils-0.3.0.tgz#3d5e608f16c2390c10528e98e59aef6bf73cae7b"
   integrity sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==
 
-"@storyblok/js@^6.5.0":
-  version "6.5.0"
-  resolved "https://registry.yarnpkg.com/@storyblok/js/-/js-6.5.0.tgz#2a522027a3c102c053dc9f4aced859f6d81e188e"
-  integrity sha512-Up0Ip1rWxSlsSXfYyjnhFaJHgU4zMVjxSc4ALTWrcV+sxZ0hYLOuHFWv3I+qoV5DnEJqd+hHnq5upH1wzKngEg==
+"@storyblok/live-preview@^0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@storyblok/live-preview/-/live-preview-0.12.0.tgz#80385b618a53c8fa52da819d6fe9e644b1165378"
+  integrity sha512-kVzx1dpYRDxrw1ARLaB9I079N0KxdPG0/HXteDULINN8BmcimUq3RS1SlKrGTbPeljn14knLrtmvBr5ENs8Jog==
   dependencies:
-    "@storyblok/preview-bridge" "^2.6.0"
-    "@storyblok/richtext" "^5.5.0"
-    storyblok-js-client "^7.9.0"
+    "@storyblok/preview-bridge" "^2.12.0"
+    morphdom "^2.7.8"
 
-"@storyblok/preview-bridge@^2.6.0":
-  version "2.6.1"
-  resolved "https://registry.yarnpkg.com/@storyblok/preview-bridge/-/preview-bridge-2.6.1.tgz#03f34aba41c0d630d0c6c560fe7f8eaa85127d93"
-  integrity sha512-FAZ1cKm4Glfhk7+wDrfXzY426uX4ezY8Xw3ViSK7sqSxTZ2hs3gpCfFjkA4TWjbHAdYpLHehRldWWBvCG7xN/A==
+"@storyblok/preview-bridge@^2.12.0":
+  version "2.13.0"
+  resolved "https://registry.yarnpkg.com/@storyblok/preview-bridge/-/preview-bridge-2.13.0.tgz#45e7a21e83b8ae684246618dc23ded674a5a50d9"
+  integrity sha512-ourc29D0t51sB6R9ZBttkTEaFqQqAepp+QEDZoRXxIQxEGpUm3FIsCibAm3B+gTZzNJc2Zcp2fIw+rwnzksBcQ==
   dependencies:
-    pure-parse "^0.0.0-beta.7"
+    pure-parse "^1.0.3"
 
-"@storyblok/react@^7.5.1":
-  version "7.5.1"
-  resolved "https://registry.yarnpkg.com/@storyblok/react/-/react-7.5.1.tgz#38660a611eb38ee8ec0cc47fd40737eafccb0d34"
-  integrity sha512-4PpiZJulX/pf91BjsIX6PJI9qocepWeh/+QQn3Sv5tbSEjj0Vpkm9wuWTAcrfIF4CJgv53tShwabyYT2UYIsBQ==
+"@storyblok/react@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@storyblok/react/-/react-8.1.1.tgz#516d00be9c10595736dee9953d27fad03e21b77d"
+  integrity sha512-gZyRIy4JHJfH+ATy+43JkvrjrLrfHceW5/bahSl66kp2qL745+HAvEO43pVzCP/oy5rcAelPmZqd/PbotRPVkA==
   dependencies:
-    "@storyblok/js" "^6.5.0"
+    "@storyblok/live-preview" "^0.12.0"
     "@storyblok/richtext" "^5.5.2"
 
-"@storyblok/richtext@^5.5.0", "@storyblok/richtext@^5.5.2":
+"@storyblok/richtext@^5.5.2":
   version "5.5.2"
   resolved "https://registry.yarnpkg.com/@storyblok/richtext/-/richtext-5.5.2.tgz#46c1f44b631e7980fcf34a0592abb5ac75188eb1"
   integrity sha512-fEcsUW5cyv8O0ZeMe1cDRYNG79qthfwFV53wgYFoBMvAHb1iyDPGe1tg5o4vnIx392ssCbA+1IyaQyoSnBczGg==
@@ -7151,6 +7150,11 @@ module-details-from-path@^1.0.3, module-details-from-path@^1.0.4:
   resolved "https://registry.yarnpkg.com/module-details-from-path/-/module-details-from-path-1.0.4.tgz#b662fdcd93f6c83d3f25289da0ce81c8d9685b94"
   integrity sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w==
 
+morphdom@^2.7.8:
+  version "2.7.8"
+  resolved "https://registry.yarnpkg.com/morphdom/-/morphdom-2.7.8.tgz#9a81aae144136702d58cfae8226470bfd64fe74c"
+  integrity sha512-D/fR4xgGUyVRbdMGU6Nejea1RFzYxYtyurG4Fbv2Fi/daKlWKuXGLOdXtl+3eIwL110cI2hz1ZojGICjjFLgTg==
+
 mrmime@^2.0.0:
   version "2.0.1"
   resolved "https://registry.yarnpkg.com/mrmime/-/mrmime-2.0.1.tgz#bc3e87f7987853a54c9850eeb1f1078cd44adddc"
@@ -8002,10 +8006,10 @@ punycode@^2.1.0, punycode@^2.3.1:
   resolved "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz#027422e2faec0b25e1549c3e1bd8309b9133b6e5"
   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
 
-pure-parse@^0.0.0-beta.7:
-  version "0.0.0-beta.8"
-  resolved "https://registry.yarnpkg.com/pure-parse/-/pure-parse-0.0.0-beta.8.tgz#833a05815f2b8b0210a82e65cc4b20fa76f1c4b7"
-  integrity sha512-9i10sb9eVsQ3RioUa8M5Y96HKW2Nw181xRdBDIwwkff9mOc4RxswXVfy2+76OgwOi6p0f8EqxlMZeK1paHfE2g==
+pure-parse@^1.0.3:
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/pure-parse/-/pure-parse-1.1.0.tgz#9201938a3ce51c091f49a948d287074d0e8396a1"
+  integrity sha512-74Z1DelRIBvs/ObI9ZscvidXA07qJ81kj6y8nJ/u3ajG7FvdPhgcR1QZ0d0cahF7+thJAs1D1IhkCc5BivqEvQ==
 
 pure-rand@^7.0.0:
   version "7.0.1"
@@ -8673,11 +8677,6 @@ stop-iteration-iterator@^1.1.0:
   dependencies:
     es-errors "^1.3.0"
     internal-slot "^1.1.0"
-
-storyblok-js-client@^7.9.0:
-  version "7.9.1"
-  resolved "https://registry.yarnpkg.com/storyblok-js-client/-/storyblok-js-client-7.9.1.tgz#80bbaca593631e586439dd0e7c030f96ba3cc352"
-  integrity sha512-SZebYdrPdLohetEvmEbHmNniJJeGI0od/MQ1zHGJ6USceGBDIILQF6OVOf15FbbZQTQoSMCiCUGH1+teNjp4EQ==
 
 storyblok-rich-text-react-renderer@^3.0.1:
   version "3.0.1"
