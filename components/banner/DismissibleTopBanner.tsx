@@ -80,8 +80,9 @@ export interface DismissibleTopBannerProps {
   // Swapped in below `sm`, where the full label would crowd the message.
   actionShortLabel?: string;
   actionHref: string;
-  dismissLabel: string;
-  events: { viewed: string; actionClicked: string; dismissed: string };
+  // Leave out, along with events.dismissed, for a banner that only goes once its action is clicked.
+  dismissLabel?: string;
+  events: { viewed: string; actionClicked: string; dismissed?: string };
   eventParams?: Record<string, string>;
 }
 
@@ -122,8 +123,8 @@ export default function DismissibleTopBanner({
 
   useTopBannerHeight(sectionRef, open && !interacted);
 
-  const handleClick = (event: string) => {
-    logEvent(event, eventParams);
+  const handleClick = (event?: string) => {
+    if (event) logEvent(event, eventParams);
     Cookies.set(cookieName, 'true');
     setOpen(false);
   };
@@ -159,14 +160,16 @@ export default function DismissibleTopBanner({
                 actionLabel
               )}
             </Button>
-            <IconButton
-              size="small"
-              aria-label={dismissLabel}
-              sx={dismissStyle}
-              onClick={() => handleClick(events.dismissed)}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
+            {dismissLabel && (
+              <IconButton
+                size="small"
+                aria-label={dismissLabel}
+                sx={dismissStyle}
+                onClick={() => handleClick(events.dismissed)}
+              >
+                <CloseIcon fontSize="small" />
+              </IconButton>
+            )}
           </Box>
         </Box>
       </Box>
